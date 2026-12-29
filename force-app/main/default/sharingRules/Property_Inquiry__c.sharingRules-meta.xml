@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Public_Inquiries_With_Customers</fullName>
+        <accessLevel>Read</accessLevel>
+        <description
+        >Shares public inquiries with all customer community users.</description>
+        <label>Share Public Inquiries With Customers</label>
+        <sharedTo>
+            <allCustomerPortalUsers />
+        </sharedTo>
+        <criteriaItems>
+            <field>Is_Public__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_Public_Inquiries_With_Partners</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description
+        >Gives all partner users edit access to public inquiries.</description>
+        <label>Share Public Inquiries With Partners</label>
+        <sharedTo>
+            <allPartnerUsers />
+        </sharedTo>
+        <criteriaItems>
+            <field>Is_Public__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingGuestRules>
+        <fullName>Share_Public_Inquiries_With_Guests</fullName>
+        <accessLevel>Read</accessLevel>
+        <description
+        >Shares public inquiries with the guest user of the Dreamhouse Community site.</description>
+        <label>Share Public Inquiries With Guests</label>
+        <sharedTo>
+            <guestUser>Dreamhouse_Community</guestUser>
+        </sharedTo>
+        <criteriaItems>
+            <field>Is_Public__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeHVUOwnedRecords>false</includeHVUOwnedRecords>
+    </sharingGuestRules>
+</SharingRules>
