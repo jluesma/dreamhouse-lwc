@@ -1,0 +1,11 @@
+<apex:page
+    showHeader="false"
+    sidebar="false"
+    standardStylesheets="false"
+    title="Dreamhouse"
+>
+    <h1>Dreamhouse</h1>
+    <p>
+        Welcome to the Dreamhouse public site. Browse our available properties.
+    </p>
+</apex:page>
