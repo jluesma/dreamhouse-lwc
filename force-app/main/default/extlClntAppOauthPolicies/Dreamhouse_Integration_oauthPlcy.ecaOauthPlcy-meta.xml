@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ExtlClntAppOauthConfigurablePolicies
+    xmlns="http://soap.sforce.com/2006/04/metadata"
+>
+    <commaSeparatedPermissionSet>dreamhouse</commaSeparatedPermissionSet>
+    <externalClientApplication
+    >Dreamhouse_Integration</externalClientApplication>
+    <ipRelaxationPolicyType>Enforce</ipRelaxationPolicyType>
+    <isClientCredentialsFlowEnabled>false</isClientCredentialsFlowEnabled>
+    <label>Dreamhouse Integration OAuth Policies</label>
+    <permittedUsersPolicyType
+    >AdminApprovedPreAuthorized</permittedUsersPolicyType>
+    <refreshTokenPolicyType>SpecificLifetime</refreshTokenPolicyType>
+    <refreshTokenValidityPeriod>30</refreshTokenValidityPeriod>
+    <refreshTokenValidityUnit>Days</refreshTokenValidityUnit>
+    <sessionTimeoutInMinutes>120</sessionTimeoutInMinutes>
+</ExtlClntAppOauthConfigurablePolicies>
