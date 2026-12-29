@@ -1,0 +1,22 @@
+{
+    "required": ["scanId"],
+    "unevaluatedProperties": false,
+    "properties": {
+        "scanId": {
+            "title": "scanId",
+            "description": "scanId output of Get User Story and QC Scan info action",
+            "lightning:type": "lightning__recordIdType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        },
+        "topN": {
+            "title": "topN",
+            "description": "Shows a list of topN issues ordered by severity",
+            "lightning:type": "lightning__integerType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        }
+    },
+    "lightning:type": "lightning__objectType",
+    "lightning:textIndexed": true
+}

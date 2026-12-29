@@ -1,0 +1,14 @@
+{
+    "unevaluatedProperties": false,
+    "properties": {
+        "userStoryName": {
+            "title": "userStoryName",
+            "description": "Name of the user story we want to get the info",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        }
+    },
+    "lightning:type": "lightning__objectType",
+    "lightning:textIndexed": true
+}

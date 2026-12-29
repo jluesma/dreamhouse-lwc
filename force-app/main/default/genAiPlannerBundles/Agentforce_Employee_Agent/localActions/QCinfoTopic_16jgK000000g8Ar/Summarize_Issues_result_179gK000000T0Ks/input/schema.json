@@ -1,0 +1,15 @@
+{
+    "required": ["Input:jsonInput"],
+    "unevaluatedProperties": false,
+    "properties": {
+        "Input:jsonInput": {
+            "title": "jsonInput",
+            "description": "Takes the output of the Issue Summary by Scan action to execute this promt template",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        }
+    },
+    "lightning:type": "lightning__objectType",
+    "lightning:textIndexed": true
+}

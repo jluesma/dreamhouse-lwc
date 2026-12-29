@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>Automate common business tasks and assist users in their flow of work. Agentforce Employee Agent can search knowledge articles and other data sources. Customize it further to meet your employees’ business needs.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jgK000000g8Ar</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>QCReleaseInfo_16jgK000000g8Ar</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>QCinfoTopic_16jgK000000g8Ar</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>QCReleaseInfo_16jgK000000g8Ar</fullName>
+        <aiPluginUtterances>
+            <developerName>utterance_0_1758272559149</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance_0_1758272559149</masterLabel>
+            <utterance>How is the current status of the release XXXXXX
+I want a summary of the release XXXXX</utterance>
+        </aiPluginUtterances>
+        <canEscalate>false</canEscalate>
+        <description>This topic should be used when a user asks about the user stories in progress within a Release</description>
+        <developerName>QCReleaseInfo_16jgK000000g8Ar</developerName>
+        <genAiPluginInstructions>
+            <description>If the user asks you aboout the status of a release, you can execute the action</description>
+            <developerName>instruction_0_1758272559148</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1758272559148</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>QCReleaseInfo</localDeveloperName>
+        <masterLabel>QCReleaseInfo</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Aggregated KPIs for all User Stories in progress within a Release:
+Number of User Stories in progress
+Number of User Stories with no quality clouds scans
+Total issues across all User Stories
+Number of blocker or critical issues
+Number of User Stories with no issues
+
+So the user can monitor overall quality and focus on the most critical problems.</scope>
+        <source>QualityAgent__QCReleaseInfo</source>
+    </localTopics>
+    <localTopics>
+        <fullName>QCinfoTopic_16jgK000000g8Ar</fullName>
+        <aiPluginUtterances>
+            <developerName>utterance_0_1758120827765</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>utterance_0_1758120827765</masterLabel>
+            <utterance>What is the status of my user story XXXXX?
+Does the user story XXXXX have a scan?
+I need info about the user story US-0000000</utterance>
+        </aiPluginUtterances>
+        <canEscalate>false</canEscalate>
+        <description>This topic provides info about a user story and the scans related to it</description>
+        <developerName>QCinfoTopic_16jgK000000g8Ar</developerName>
+        <genAiPluginInstructions>
+            <description>After the execution of the topic action Get User Story and QC Scan Info  
+If no output scanId is null, inform the user that no scan is present and offer the option to launch a scan.</description>
+            <developerName>instructions_0_1758196654685</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1758196654685</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>When an end user asks you about a user story you must execute the topic action Get User Story and QC Scan Info using as input the user story reference that the user gives you as branch name.</description>
+            <developerName>instructions_0_1758204650002</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1758204650002</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>After the execution of the topic action Get User Story and QC Scan Info using show a briefly summary of the status of the user story using the output usSummary. Ensure that the output from the User Story Summary action is displayed in conjunction with the scan information, providing a complete view of the user story status and its latest commit date. User story summary must appears first and then Scan summary.</description>
+            <developerName>instructions_0_1758205587840</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1758205587840</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>After the execution of the topic action Get User Story and QC Scan Info  
+If no output scanId is not null, ask the user if he/she want to see the related issues. Then, excecutes Issue Summary by Scan action pass the output to the Summarize Issues result action and show the results.</description>
+            <developerName>instructions_0_1758205649255</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1758205649255</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Get_User_Story_and_QC_Scan_Info_179gK000000T0Ks</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Issue_Summary_by_Scan_179gK000000T0Ks</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Summarize_Issues_result_179gK000000T0Ks</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Get_User_Story_and_QC_Scan_Info_179gK000000T0Ks</fullName>
+            <description>Given a user story name, retrieves user story record an, if exists, latest qc scan launched against that user sotry</description>
+            <developerName>Get_User_Story_and_QC_Scan_Info_179gK000000T0Ks</developerName>
+            <invocationTarget>QualityAgent__Get_User_Story_Scan_Info</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_User_Story_and_QC_Scan_Info</localDeveloperName>
+            <masterLabel>Get User Story and QC Scan Info</masterLabel>
+            <progressIndicatorMessage>Retrieving user story and scan info...</progressIndicatorMessage>
+            <source>QualityAgent__Get_User_Story_and_QC_Scan_Info</source>
+        </localActions>
+        <localActions>
+            <fullName>Summarize_Issues_result_179gK000000T0Ks</fullName>
+            <description>Given a JSON with a info about the issues of a scan. Provides this info to the user in a user friendly way</description>
+            <developerName>Summarize_Issues_result_179gK000000T0Ks</developerName>
+            <invocationTarget>QualityAgent__Summarize_Issues_result</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Summarize_Issues_result</localDeveloperName>
+            <masterLabel>Summarize Issues result</masterLabel>
+            <progressIndicatorMessage>Retrieving issue information...</progressIndicatorMessage>
+            <source>QualityAgent__Summarize_Issues_result</source>
+        </localActions>
+        <localActions>
+            <fullName>Issue_Summary_by_Scan_179gK000000T0Ks</fullName>
+            <description>Agrupa issues por severidad y área</description>
+            <developerName>Issue_Summary_by_Scan_179gK000000T0Ks</developerName>
+            <invocationTarget>QualityAgent__IssueSummaryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Issue_Summary_by_Scan</localDeveloperName>
+            <masterLabel>Issue Summary by Scan</masterLabel>
+            <progressIndicatorMessage>Retrieving issues information...</progressIndicatorMessage>
+            <source>QualityAgent__Issue_Summary_by_Scan</source>
+        </localActions>
+        <localDeveloperName>QCinfoTopic</localDeveloperName>
+        <masterLabel>QCinfoTopic</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is to provide info about a user story and the scans related to it</scope>
+        <source>QualityAgent__QCinfoTopic</source>
+    </localTopics>
+    <masterLabel>Agentforce Employee Agent</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jgK000000g8Ar</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jgK000000g8Ar</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

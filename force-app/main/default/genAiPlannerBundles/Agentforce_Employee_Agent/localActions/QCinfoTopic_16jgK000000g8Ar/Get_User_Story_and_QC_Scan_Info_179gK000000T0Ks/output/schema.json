@@ -1,0 +1,69 @@
+{
+    "unevaluatedProperties": false,
+    "properties": {
+        "scanId": {
+            "title": "scanId",
+            "description": "Id of the latest scan related to the user story",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "scanRecord": {
+            "title": "scanRecord",
+            "description": "Scan complete record ",
+            "lightning:type": "lightning__recordInfoType",
+            "lightning:sObjectInfo": {
+                "apiName": "QCCopadoInt__Scan__c"
+            },
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "scanSummaryOut": {
+            "title": "scanSummaryOut",
+            "description": "Scan Summary to show in conversation",
+            "maxLength": 100000,
+            "lightning:type": "lightning__richTextType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": true,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "usSummary": {
+            "title": "usSummary",
+            "description": "User Story Summary to show in conversation",
+            "maxLength": 100000,
+            "lightning:type": "lightning__richTextType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": true,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "userStory": {
+            "title": "userStory",
+            "description": "user story record",
+            "lightning:type": "lightning__recordInfoType",
+            "lightning:sObjectInfo": {
+                "apiName": "copado__User_Story__c"
+            },
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "userStoryId": {
+            "title": "userStoryId",
+            "description": "Id of the user story",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        }
+    },
+    "lightning:type": "lightning__objectType",
+    "lightning:textIndexed": true
+}
